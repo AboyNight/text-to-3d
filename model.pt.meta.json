@@ -1,0 +1,32 @@
+{
+  "steps": 800,
+  "batch": 24,
+  "parts": [
+    "head",
+    "torso",
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r",
+    "eye_l",
+    "eye_r",
+    "nose",
+    "mouth",
+    "blade",
+    "guard",
+    "handle",
+    "arc",
+    "string",
+    "barrel",
+    "grip"
+  ],
+  "classes": [
+    "person",
+    "face",
+    "sword",
+    "axe",
+    "bow",
+    "gun"
+  ],
+  "final_iou": 0.8045080304145813
+}
