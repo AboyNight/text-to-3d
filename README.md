@@ -29,6 +29,30 @@ pip install -r requirements.txt
 
 ## Utilisation
 
+### Mode terminal interactif (recommandé)
+
+```bash
+python generate.py
+```
+
+Le programme vous guide : il analyse votre requête (classe + taille détectées),
+affiche la progression en % à chaque étape (analyse → chargement IA → génération →
+maillage partie par partie → export), puis crée un dossier par modèle :
+
+```
+modeles/
+  01_un_grand_personnage/
+    modele.glb        <- à ouvrir dans Blender/Unity (parties séparées, animables)
+    modele.obj        <- modèle combiné
+    parties/*.obj     <- un fichier par partie (yeux, bouche, bras...)
+    apercu.png        <- aperçu coloré par partie
+    infos.txt         <- prompt, classe, taille, parties, date
+```
+
+Commandes du terminal : `liste` (tous les modèles + mots-clés), `aide`, `quitter`.
+
+### Mode direct (scripts)
+
 ```bash
 python generate.py "un personnage" -o personnage.glb --preview
 python generate.py "un visage" -o visage.glb --split-parts   # yeux.obj, bouche.obj...
@@ -38,6 +62,20 @@ python train.py --steps 5000            # ré-entraîner (~45 min CPU)
 python train.py --steps 3000 --resume   # continuer l'entraînement
 python evaluate.py                      # IoU par partie
 ```
+
+## Tous les modèles qu'il peut créer
+
+| Modèle | Parties générées | Exemple de prompt |
+|---|---|---|
+| **Personnage** | tête, torse, bras G/D, jambe G/D | `un grand personnage`, `a small character` |
+| **Visage** | tête, œil G/D, nez, bouche | `un visage`, `un portrait` |
+| **Épée** | lame, garde, manche | `une grande épée`, `a big sword` |
+| **Hache** | lame, manche | `une hache`, `une hachette` |
+| **Arc** | arc, corde | `un arc`, `a bow` |
+| **Pistolet** | canon, corps, crosse, détente | `un pistolet`, `un fusil`, `a gun` |
+
+Modificateur de taille : `petit/petite`, `grand/grande`, `gros/grosse`,
+`small`, `tiny`, `big`, `large`, `huge` (FR/EN mélangables).
 
 ## Mots-clés reconnus
 
@@ -67,6 +105,6 @@ python evaluate.py                      # IoU par partie
 | `dataset.py` | Dataset synthétique multi-parties (voxels + prompts) |
 | `model.py` | VAE conditionnel texte → 17 canaux de parties 32³ |
 | `train.py` | Entraînement (données générées à la volée, sauvegarde `model.pt`) |
-| `generate.py` | Inférence : prompt → GLB multi-parties + OBJ + PNG |
+| `generate.py` | Inférence : terminal interactif ou prompt direct → GLB multi-parties + OBJ + PNG |
 | `evaluate.py` | IoU par partie |
 | `outputs/` | Exemples générés |
